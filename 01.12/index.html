@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Большая пачка — Материалы</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-secondary: #FFC1C1;
+      --accent: #D32B39;
+      --text: #222;
+      --border: #e0e0e0;
+      --danger-bg: #f19292;
+      --warning-bg: #ffba01;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Verdana, Geneva, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 3px solid var(--accent);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    header img.logo {
+      height: 48px;
+      width: 48px;
+      object-fit: contain;
+    }
+    header h1 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    header .subtitle {
+      font-size: 0.85rem;
+      color: #666;
+      margin-left: auto;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 8px;
+    }
+    nav button {
+      font-family: Verdana, sans-serif;
+      background: none;
+      border: none;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: #555;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    nav button.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    nav button:hover { color: var(--accent); }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* ===== CONTROLS ===== */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .controls input[type="search"],
+    .controls select {
+      font-family: Verdana, sans-serif;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      min-width: 180px;
+    }
+    .controls input[type="search"] { flex: 1; min-width: 220px; }
+    .btn {
+      font-family: Verdana, sans-serif;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #b02430; }
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--bg-secondary); }
+
+    .stats {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    .stats strong { color: var(--accent); }
+
+    /* ===== MATERIALS LIST ===== */
+    .materials-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .material-card {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      transition: box-shadow 0.2s;
+    }
+    .material-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .material-card.low-stock { background: var(--danger-bg); }
+    .material-card.high-stock { background: var(--warning-bg); }
+
+    .material-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #f5f5f5;
+    }
+    .material-info h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .material-info .meta {
+      font-size: 0.82rem;
+      color: #555;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    .material-info .type-badge {
+      display: inline-block;
+      background: var(--bg-secondary);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .material-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+    .material-actions .price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+    .material-actions label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* ===== PAGINATION ===== */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .pagination button {
+      font-family: Verdana, sans-serif;
+      min-width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .pagination button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .pagination button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .pagination button:hover:not(:disabled):not(.active) {
+      background: var(--bg-secondary);
+    }
+
+    /* ===== BULK ACTION ===== */
+    .bulk-bar {
+      display: none;
+      background: var(--bg-secondary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bulk-bar.show { display: flex; }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .modal h3 { margin-bottom: 16px; color: var(--accent); }
+    .modal input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: Verdana, sans-serif;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+    /* ===== SUPPLIERS ===== */
+    .suppliers-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .suppliers-table th,
+    .suppliers-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .suppliers-table th {
+      background: var(--bg-secondary);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .suppliers-table tr:hover td { background: #fff5f5; }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--accent);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px;
+      color: #888;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .material-card {
+        grid-template-columns: 70px 1fr;
+      }
+      .material-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Логотип Большая пачка" class="logo">
+    <div>
+      <h1>Большая пачка</h1>
+      <div style="font-size:0.8rem;color:#666;">Подсистема материалов</div>
+    </div>
+    <div class="subtitle">Производство эластичной продукции</div>
+  </header>
+
+  <nav>
+    <button class="active" data-page="materials">Материалы</button>
+    <button data-page="suppliers">Поставщики</button>
+  </nav>
+
+  <main>
+    <!-- ==================== MATERIALS PAGE ==================== -->
+    <section id="page-materials">
+      <h2 class="section-title">Список материалов</h2>
+
+      <div class="controls">
+        <input type="search" id="search" placeholder="Поиск по наименованию...">
+        <select id="filter-type">
+          <option value="">Все типы</option>
+        </select>
+        <select id="sort">
+          <option value="title-asc">Наименование ↑</option>
+          <option value="title-desc">Наименование ↓</option>
+          <option value="stock-asc">Остаток ↑</option>
+          <option value="stock-desc">Остаток ↓</option>
+          <option value="cost-asc">Стоимость ↑</option>
+          <option value="cost-desc">Стоимость ↓</option>
+        </select>
+      </div>
+
+      <div class="stats" id="stats">Загрузка...</div>
+
+      <div class="bulk-bar" id="bulk-bar">
+        <span>Выбрано: <strong id="selected-count">0</strong></span>
+        <button class="btn btn-accent" id="btn-bulk-min">Изменить минимальное количество…</button>
+        <button class="btn btn-outline" id="btn-clear-selection">Снять выделение</button>
+      </div>
+
+      <div class="materials-grid" id="materials-list"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- ==================== SUPPLIERS PAGE ==================== -->
+    <section id="page-suppliers" style="display:none;">
+      <h2 class="section-title">Поставщики материалов</h2>
+      <div class="controls">
+        <input type="search" id="supplier-search" placeholder="Поиск поставщика...">
+      </div>
+      <div class="stats" id="supplier-stats"></div>
+      <div style="overflow-x:auto;">
+        <table class="suppliers-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Наименование</th>
+              <th>Тип</th>
+              <th>ИНН</th>
+              <th>Рейтинг</th>
+              <th>Дата начала работы</th>
+            </tr>
+          </thead>
+          <tbody id="suppliers-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: change min count -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3>Изменить минимальное количество</h3>
+      <p style="margin-bottom:12px;font-size:0.9rem;color:#555;">
+        Введите новое значение минимального количества для выбранных материалов.
+        По умолчанию — максимальное среди выбранных.
+      </p>
+      <input type="number" id="modal-min-value" min="0" step="1">
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modal-cancel">Отмена</button>
+        <button class="btn btn-accent" id="modal-save">Применить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    // Cleaned data from materials_k_import.csv (100 records)
+    const MATERIALS = [
+      {"id":1,"title":"Гранулы белый 2x2","type":"Гранулы","image":null,"cost":47680,"stock":76,"minCount":8,"countInPack":7,"unit":"л","description":""},
+      {"id":2,"title":"Нить серый 1x0","type":"Краски","image":null,"cost":27456,"stock":978,"minCount":42,"countInPack":1,"unit":"м","description":""},
+      {"id":3,"title":"Нить белый 1x3","type":"Нитки","image":null,"cost":2191,"stock":406,"minCount":27,"countInPack":8,"unit":"м","description":""},
+      {"id":4,"title":"Нить цветной 1x1","type":"Краски","image":"image_5.jpeg","cost":8619,"stock":424,"minCount":10,"countInPack":3,"unit":"г","description":""},
+      {"id":5,"title":"Нить цветной 2x0","type":"Краски","image":null,"cost":16856,"stock":395,"minCount":26,"countInPack":2,"unit":"м","description":""},
+      {"id":6,"title":"Краска синий 2x2","type":"Краски","image":null,"cost":403,"stock":334,"minCount":48,"countInPack":6,"unit":"л","description":""},
+      {"id":7,"title":"Нить синий 0x2","type":"Нитки","image":null,"cost":7490,"stock":654,"minCount":10,"countInPack":9,"unit":"м","description":""},
+      {"id":8,"title":"Гранулы серый 2x2","type":"Гранулы","image":null,"cost":15478,"stock":648,"minCount":17,"countInPack":7,"unit":"л","description":""},
+      {"id":9,"title":"Краска синий 1x2","type":"Краски","image":null,"cost":44490,"stock":640,"minCount":50,"countInPack":2,"unit":"л","description":""},
+      {"id":10,"title":"Нить зеленый 2x0","type":"Краски","image":"image_10.jpeg","cost":28301,"stock":535,"minCount":45,"countInPack":5,"unit":"м","description":""},
+      {"id":11,"title":"Гранулы синий 1x2","type":"Гранулы","image":null,"cost":9242,"stock":680,"minCount":6,"countInPack":3,"unit":"кг","description":""},
+      {"id":12,"title":"Нить синий 3x2","type":"Нитки","image":null,"cost":10878,"stock":529,"minCount":13,"countInPack":1,"unit":"м","description":""},
+      {"id":13,"title":"Краска белый 2x2","type":"Краски","image":"image_3.jpeg","cost":29906,"stock":659,"minCount":35,"countInPack":1,"unit":"л","description":""},
+      {"id":14,"title":"Краска зеленый 0x3","type":"Краски","image":null,"cost":24073,"stock":50,"minCount":48,"countInPack":2,"unit":"л","description":""},
+      {"id":15,"title":"Нить зеленый 2x3","type":"Нитки","image":null,"cost":20057,"stock":649,"minCount":25,"countInPack":7,"unit":"г","description":""},
+      {"id":16,"title":"Краска белый 2x1","type":"Краски","image":null,"cost":3353,"stock":790,"minCount":8,"countInPack":2,"unit":"л","description":""},
+      {"id":17,"title":"Нить серый 2x3","type":"Нитки","image":null,"cost":22452,"stock":431,"minCount":40,"countInPack":1,"unit":"г","description":""},
+      {"id":18,"title":"Гранулы серый 3x2","type":"Гранулы","image":null,"cost":29943,"stock":96,"minCount":9,"countInPack":5,"unit":"л","description":""},
+      {"id":19,"title":"Краска серый 3x2","type":"Краски","image":null,"cost":55064,"stock":806,"minCount":50,"countInPack":3,"unit":"л","description":""},
+      {"id":20,"title":"Гранулы белый 0x3","type":"Гранулы","image":null,"cost":7183,"stock":538,"minCount":11,"countInPack":3,"unit":"кг","description":""},
+      {"id":21,"title":"Краска цветной 1x1","type":"Краски","image":null,"cost":43466,"stock":784,"minCount":22,"countInPack":3,"unit":"л","description":""},
+      {"id":22,"title":"Гранулы белый 1x0","type":"Гранулы","image":null,"cost":27718,"stock":980,"minCount":41,"countInPack":3,"unit":"кг","description":""},
+      {"id":23,"title":"Краска серый 0x2","type":"Краски","image":null,"cost":33227,"stock":679,"minCount":36,"countInPack":3,"unit":"кг","description":""},
+      {"id":24,"title":"Гранулы серый 3x3","type":"Гранулы","image":null,"cost":15170,"stock":2,"minCount":38,"countInPack":5,"unit":"л","description":""},
+      {"id":25,"title":"Краска серый 3x0","type":"Краски","image":null,"cost":19352,"stock":341,"minCount":38,"countInPack":7,"unit":"кг","description":""},
+      {"id":26,"title":"Гранулы синий 2x1","type":"Гранулы","image":"image_2.jpeg","cost":231,"stock":273,"minCount":17,"countInPack":9,"unit":"л","description":""},
+      {"id":27,"title":"Гранулы синий 0x2","type":"Гранулы","image":null,"cost":41646,"stock":576,"minCount":36,"countInPack":9,"unit":"л","description":""},
+      {"id":28,"title":"Нить цветной 1x0","type":"Нитки","image":null,"cost":24948,"stock":91,"minCount":38,"countInPack":5,"unit":"г","description":""},
+      {"id":29,"title":"Краска зеленый 2x2","type":"Краски","image":null,"cost":19014,"stock":752,"minCount":36,"countInPack":2,"unit":"кг","description":""},
+      {"id":30,"title":"Краска цветной 1x3","type":"Краски","image":null,"cost":268,"stock":730,"minCount":5,"countInPack":9,"unit":"кг","description":""},
+      {"id":31,"title":"Краска серый 2x0","type":"Краски","image":null,"cost":35256,"stock":131,"minCount":22,"countInPack":2,"unit":"л","description":""},
+      {"id":32,"title":"Нить зеленый 2x1","type":"Нитки","image":null,"cost":34556,"stock":802,"minCount":16,"countInPack":6,"unit":"м","description":""},
+      {"id":33,"title":"Краска цветной 0x3","type":"Краски","image":null,"cost":3322,"stock":324,"minCount":9,"countInPack":10,"unit":"л","description":""},
+      {"id":34,"title":"Нить белый 2x3","type":"Нитки","image":null,"cost":10823,"stock":283,"minCount":41,"countInPack":3,"unit":"г","description":""},
+      {"id":35,"title":"Гранулы синий 3x0","type":"Гранулы","image":null,"cost":16665,"stock":411,"minCount":8,"countInPack":1,"unit":"кг","description":""},
+      {"id":36,"title":"Гранулы синий 1x3","type":"Гранулы","image":null,"cost":5668,"stock":41,"minCount":30,"countInPack":8,"unit":"л","description":""},
+      {"id":37,"title":"Нить цветной 2x1","type":"Краски","image":null,"cost":7615,"stock":150,"minCount":22,"countInPack":3,"unit":"м","description":""},
+      {"id":38,"title":"Гранулы серый 3x0","type":"Гранулы","image":"image_7.jpeg","cost":702,"stock":0,"minCount":5,"countInPack":4,"unit":"л","description":""},
+      {"id":39,"title":"Краска синий 3x0","type":"Краски","image":null,"cost":38644,"stock":523,"minCount":42,"countInPack":7,"unit":"л","description":""},
+      {"id":40,"title":"Нить зеленый 0x0","type":"Краски","image":null,"cost":41827,"stock":288,"minCount":43,"countInPack":8,"unit":"м","description":""},
+      {"id":41,"title":"Гранулы белый 1x2","type":"Гранулы","image":null,"cost":8129,"stock":77,"minCount":46,"countInPack":4,"unit":"л","description":""},
+      {"id":42,"title":"Краска белый 3x0","type":"Краски","image":null,"cost":51471,"stock":609,"minCount":48,"countInPack":5,"unit":"кг","description":""},
+      {"id":43,"title":"Краска цветной 0x1","type":"Краски","image":null,"cost":54401,"stock":43,"minCount":8,"countInPack":6,"unit":"л","description":""},
+      {"id":44,"title":"Нить серый 1x1","type":"Нитки","image":null,"cost":14474,"stock":372,"minCount":22,"countInPack":5,"unit":"м","description":""},
+      {"id":45,"title":"Краска синий 2x1","type":"Краски","image":null,"cost":46848,"stock":642,"minCount":29,"countInPack":9,"unit":"л","description":""},
+      {"id":46,"title":"Нить серый 3x0","type":"Нитки","image":null,"cost":29503,"stock":409,"minCount":19,"countInPack":1,"unit":"м","description":""},
+      {"id":47,"title":"Краска зеленый 3x3","type":"Краски","image":null,"cost":27710,"stock":601,"minCount":32,"countInPack":6,"unit":"л","description":""},
+      {"id":48,"title":"Краска синий 2x0","type":"Краски","image":null,"cost":40074,"stock":135,"minCount":50,"countInPack":7,"unit":"л","description":""},
+      {"id":49,"title":"Гранулы синий 2x3","type":"Гранулы","image":null,"cost":53482,"stock":749,"minCount":45,"countInPack":2,"unit":"л","description":""},
+      {"id":50,"title":"Нить синий 0x3","type":"Краски","image":null,"cost":32087,"stock":615,"minCount":22,"countInPack":8,"unit":"м","description":""},
+      {"id":51,"title":"Нить синий 3x3","type":"Нитки","image":null,"cost":45774,"stock":140,"minCount":12,"countInPack":7,"unit":"г","description":""},
+      {"id":52,"title":"Краска зеленый 2x3","type":"Краски","image":null,"cost":44978,"stock":485,"minCount":8,"countInPack":2,"unit":"л","description":""},
+      {"id":53,"title":"Нить синий 3x0","type":"Нитки","image":null,"cost":44407,"stock":67,"minCount":23,"countInPack":10,"unit":"м","description":""},
+      {"id":54,"title":"Гранулы серый 2x1","type":"Гранулы","image":null,"cost":50339,"stock":779,"minCount":44,"countInPack":7,"unit":"кг","description":""},
+      {"id":55,"title":"Краска зеленый 0x1","type":"Краски","image":null,"cost":30581,"stock":869,"minCount":7,"countInPack":2,"unit":"л","description":""},
+      {"id":56,"title":"Краска синий 0x0","type":"Краски","image":null,"cost":18656,"stock":796,"minCount":29,"countInPack":8,"unit":"кг","description":""},
+      {"id":57,"title":"Краска серый 2x1","type":"Краски","image":null,"cost":46579,"stock":706,"minCount":45,"countInPack":5,"unit":"л","description":""},
+      {"id":58,"title":"Нить белый 0x1","type":"Нитки","image":null,"cost":36883,"stock":101,"minCount":43,"countInPack":10,"unit":"м","description":""},
+      {"id":59,"title":"Гранулы зеленый 1x2","type":"Гранулы","image":null,"cost":45083,"stock":575,"minCount":15,"countInPack":9,"unit":"л","description":""},
+      {"id":60,"title":"Краска серый 0x1","type":"Краски","image":null,"cost":35063,"stock":768,"minCount":27,"countInPack":2,"unit":"л","description":""},
+      {"id":61,"title":"Гранулы цветной 0x1","type":"Гранулы","image":null,"cost":24488,"stock":746,"minCount":50,"countInPack":3,"unit":"л","description":""},
+      {"id":62,"title":"Гранулы белый 3x1","type":"Гранулы","image":null,"cost":43711,"stock":995,"minCount":27,"countInPack":8,"unit":"л","description":""},
+      {"id":63,"title":"Нить зеленый 0x2","type":"Нитки","image":null,"cost":17429,"stock":578,"minCount":20,"countInPack":2,"unit":"м","description":""},
+      {"id":64,"title":"Гранулы зеленый 0x2","type":"Гранулы","image":null,"cost":38217,"stock":206,"minCount":34,"countInPack":4,"unit":"л","description":""},
+      {"id":65,"title":"Краска цветной 1x2","type":"Краски","image":null,"cost":47701,"stock":299,"minCount":50,"countInPack":10,"unit":"л","description":""},
+      {"id":66,"title":"Краска зеленый 1x0","type":"Краски","image":null,"cost":52189,"stock":626,"minCount":17,"countInPack":8,"unit":"кг","description":""},
+      {"id":67,"title":"Гранулы серый 0x0","type":"Гранулы","image":null,"cost":16715,"stock":608,"minCount":12,"countInPack":5,"unit":"л","description":""},
+      {"id":68,"title":"Гранулы синий 0x3","type":"Гранулы","image":null,"cost":45134,"stock":953,"minCount":48,"countInPack":5,"unit":"кг","description":""},
+      {"id":69,"title":"Краска цветной 2x1","type":"Краски","image":null,"cost":1846,"stock":325,"minCount":45,"countInPack":1,"unit":"л","description":""},
+      {"id":70,"title":"Нить синий 2x3","type":"Краски","image":null,"cost":43659,"stock":10,"minCount":21,"countInPack":5,"unit":"м","description":""},
+      {"id":71,"title":"Нить синий 2x1","type":"Краски","image":null,"cost":12283,"stock":948,"minCount":13,"countInPack":9,"unit":"г","description":""},
+      {"id":72,"title":"Гранулы белый 1x1","type":"Гранулы","image":null,"cost":6557,"stock":93,"minCount":11,"countInPack":4,"unit":"л","description":""},
+      {"id":73,"title":"Краска синий 1x3","type":"Краски","image":null,"cost":38230,"stock":265,"minCount":17,"countInPack":6,"unit":"кг","description":""},
+      {"id":74,"title":"Краска зеленый 3x0","type":"Краски","image":"image_1.jpeg","cost":20226,"stock":261,"minCount":7,"countInPack":2,"unit":"л","description":""},
+      {"id":75,"title":"Нить зеленый 1x0","type":"Нитки","image":null,"cost":8105,"stock":304,"minCount":43,"countInPack":9,"unit":"г","description":""},
+      {"id":76,"title":"Краска цветной 0x2","type":"Краски","image":null,"cost":2600,"stock":595,"minCount":38,"countInPack":7,"unit":"л","description":""},
+      {"id":77,"title":"Нить синий 3x1","type":"Краски","image":null,"cost":4920,"stock":579,"minCount":48,"countInPack":7,"unit":"м","description":""},
+      {"id":78,"title":"Краска зеленый 0x2","type":"Краски","image":null,"cost":39809,"stock":139,"minCount":23,"countInPack":9,"unit":"л","description":""},
+      {"id":79,"title":"Краска синий 3x3","type":"Краски","image":null,"cost":46545,"stock":740,"minCount":24,"countInPack":6,"unit":"кг","description":""},
+      {"id":80,"title":"Краска зеленый 1x1","type":"Краски","image":"image_6.jpeg","cost":40583,"stock":103,"minCount":34,"countInPack":2,"unit":"кг","description":""},
+      {"id":81,"title":"Краска цветной 2x3","type":"Краски","image":null,"cost":46502,"stock":443,"minCount":46,"countInPack":9,"unit":"л","description":""},
+      {"id":82,"title":"Нить цветной 3x0","type":"Нитки","image":null,"cost":53651,"stock":989,"minCount":14,"countInPack":1,"unit":"м","description":""},
+      {"id":83,"title":"Гранулы серый 2x3","type":"Гранулы","image":null,"cost":47757,"stock":467,"minCount":28,"countInPack":6,"unit":"л","description":""},
+      {"id":84,"title":"Краска белый 1x0","type":"Краски","image":null,"cost":3543,"stock":95,"minCount":6,"countInPack":6,"unit":"л","description":""},
+      {"id":85,"title":"Гранулы серый 3x1","type":"Гранулы","image":null,"cost":10899,"stock":762,"minCount":6,"countInPack":10,"unit":"кг","description":""},
+      {"id":86,"title":"Гранулы серый 2x0","type":"Гранулы","image":"image_8.jpeg","cost":8939,"stock":312,"minCount":21,"countInPack":3,"unit":"кг","description":""},
+      {"id":87,"title":"Нить белый 0x2","type":"Нитки","image":null,"cost":29271,"stock":43,"minCount":19,"countInPack":4,"unit":"г","description":""},
+      {"id":88,"title":"Гранулы зеленый 1x1","type":"Гранулы","image":"image_4.jpeg","cost":46455,"stock":10,"minCount":19,"countInPack":4,"unit":"л","description":""},
+      {"id":89,"title":"Нить серый 0x2","type":"Краски","image":"image_9.jpeg","cost":45744,"stock":504,"minCount":10,"countInPack":3,"unit":"м","description":""},
+      {"id":90,"title":"Гранулы белый 0x2","type":"Гранулы","image":null,"cost":9330,"stock":581,"minCount":40,"countInPack":2,"unit":"л","description":""},
+      {"id":91,"title":"Нить цветной 3x2","type":"Нитки","image":null,"cost":2939,"stock":831,"minCount":46,"countInPack":3,"unit":"м","description":""},
+      {"id":92,"title":"Гранулы белый 3x0","type":"Гранулы","image":null,"cost":50217,"stock":208,"minCount":7,"countInPack":6,"unit":"л","description":""},
+      {"id":93,"title":"Нить серый 1x2","type":"Нитки","image":null,"cost":30198,"stock":292,"minCount":30,"countInPack":1,"unit":"м","description":""},
+      {"id":94,"title":"Краска белый 0x1","type":"Краски","image":null,"cost":19777,"stock":423,"minCount":47,"countInPack":7,"unit":"л","description":""},
+      {"id":95,"title":"Гранулы цветной 0x3","type":"Гранулы","image":null,"cost":1209,"stock":723,"minCount":44,"countInPack":7,"unit":"кг","description":""},
+      {"id":96,"title":"Нить серый 1x3","type":"Краски","image":null,"cost":32002,"stock":489,"minCount":25,"countInPack":1,"unit":"г","description":""},
+      {"id":97,"title":"Гранулы белый 2x3","type":"Гранулы","image":null,"cost":32446,"stock":274,"minCount":8,"countInPack":4,"unit":"л","description":""},
+      {"id":98,"title":"Краска зеленый 3x1","type":"Краски","image":null,"cost":32487,"stock":657,"minCount":19,"countInPack":10,"unit":"л","description":""},
+      {"id":99,"title":"Гранулы цветной 3x2","type":"Гранулы","image":null,"cost":28596,"stock":32,"minCount":45,"countInPack":1,"unit":"л","description":""},
+      {"id":100,"title":"Нить белый 2x0","type":"Краски","image":null,"cost":46684,"stock":623,"minCount":23,"countInPack":2,"unit":"м","description":""}
+    ];
+
+    const SUPPLIERS = [
+      {"id":1,"title":"ГаражТелекомГор","type":"МКК","inn":"1718185951","rating":36,"startDate":"20.12.2011"},
+      {"id":2,"title":"Компания Омск","type":"ОАО","inn":"1878504395","rating":2,"startDate":"2012-09-13"},
+      {"id":3,"title":"ГорМонтаж","type":"ООО","inn":"1564667734","rating":79,"startDate":"23 декабря 2016 г."},
+      {"id":4,"title":"Микро","type":"МКК","inn":"2293562756","rating":64,"startDate":"2019-05-27"},
+      {"id":5,"title":"Электро","type":"ЗАО","inn":"1755853973","rating":14,"startDate":"16.06.2015"},
+      {"id":6,"title":"Компания Мотор","type":"ООО","inn":"1429908355","rating":50,"startDate":"27 декабря 2010 г."},
+      {"id":7,"title":"Асбоцем","type":"МФО","inn":"1944834477","rating":20,"startDate":"10.04.2011"},
+      {"id":8,"title":"ВостокМети","type":"ООО","inn":"1488487851","rating":58,"startDate":"13 марта 2012 г."},
+      {"id":9,"title":"МясКрепТеле","type":"ПАО","inn":"2152486844","rating":59,"startDate":"11 ноября 2018"},
+      {"id":10,"title":"Софт","type":"МКК","inn":"1036521658","rating":67,"startDate":"23 ноября 2011"},
+      {"id":11,"title":"Компания СервисМикроО","type":"ООО","inn":"1178826599","rating":5,"startDate":"2012-07-07"},
+      {"id":12,"title":"ИнфоГазМотор","type":"ОАО","inn":"1954050214","rating":42,"startDate":"2011-07-23"},
+      {"id":13,"title":"Монтаж","type":"ОАО","inn":"1163880101","rating":10,"startDate":"2016-05-23"},
+      {"id":14,"title":"ЭлектроЦвет","type":"ОАО","inn":"1654184411","rating":3,"startDate":"25 июня 2015 г."},
+      {"id":15,"title":"Компания НефтьITИнф","type":"ООО","inn":"1685247455","rating":85,"startDate":"09 марта 2017"},
+      {"id":16,"title":"ТомскНефть","type":"ООО","inn":"1002996016","rating":95,"startDate":"07 мая 2015"},
+      {"id":17,"title":"ТомскТяжРеч","type":"МФО","inn":"1102143492","rating":36,"startDate":"22.12.2014"},
+      {"id":18,"title":"УралХме","type":"ООО","inn":"2291253256","rating":82,"startDate":"22 мая 2015 г."},
+      {"id":19,"title":"ВодРыб","type":"ЗАО","inn":"1113468466","rating":21,"startDate":"25 ноября 2011"},
+      {"id":20,"title":"УралСервисМон","type":"МКК","inn":"1892306757","rating":26,"startDate":"20.12.2016"},
+      {"id":21,"title":"Казань","type":"ОАО","inn":"1965011544","rating":51,"startDate":"16.03.2015"},
+      {"id":22,"title":"Cиб","type":"ОАО","inn":"1949139718","rating":95,"startDate":"28.11.2011"},
+      {"id":23,"title":"ГаражГазМ","type":"ОАО","inn":"1740623312","rating":86,"startDate":"20 ноября 2011"},
+      {"id":24,"title":"МобайлДизайнОмск","type":"ООО","inn":"1014490629","rating":73,"startDate":"28 октября 2019"},
+      {"id":25,"title":"ЖелДорГаз","type":"МФО","inn":"1255275062","rating":76,"startDate":"04.09.2014"},
+      {"id":26,"title":"ТверьБухГаз","type":"ОАО","inn":"2167673760","rating":9,"startDate":"13.11.2013"},
+      {"id":27,"title":"ТелекомТранс","type":"ОАО","inn":"2200735978","rating":8,"startDate":"11 января 2015 г."},
+      {"id":28,"title":"ГаражГлав","type":"МКК","inn":"1404774111","rating":89,"startDate":"28 июня 2013"},
+      {"id":29,"title":"Компания К","type":"ПАО","inn":"1468114280","rating":70,"startDate":"7 декабря 2018 г."},
+      {"id":30,"title":"ТяжЛифтВостокС","type":"ОАО","inn":"1032089879","rating":66,"startDate":"2012-08-13"},
+      {"id":31,"title":"Компания Во","type":"ПАО","inn":"2027005945","rating":11,"startDate":"22.06.2016"},
+      {"id":32,"title":"МоторКаз","type":"ОАО","inn":"1076279398","rating":37,"startDate":"23 августа 2015 г."},
+      {"id":33,"title":"Сервис","type":"ОАО","inn":"2031832854","rating":25,"startDate":"25.11.2011"},
+      {"id":34,"title":"ЮпитерТомс","type":"ПАО","inn":"1551173338","rating":60,"startDate":"28.07.2011"},
+      {"id":35,"title":"Мор","type":"МКК","inn":"1906157177","rating":82,"startDate":"06.03.2011"},
+      {"id":36,"title":"СеверТехВостокЛизинг","type":"ООО","inn":"1846812080","rating":30,"startDate":"26 февраля 2011 г."},
+      {"id":37,"title":"ЦементОбл","type":"ООО","inn":"2021607106","rating":42,"startDate":"03 октября 2015"},
+      {"id":38,"title":"Компания КазаньАвтоCиб","type":"МКК","inn":"1371692583","rating":23,"startDate":"19.10.2015"},
+      {"id":39,"title":"ГаражХозФлот","type":"ОАО","inn":"2164720385","rating":7,"startDate":"28 августа 2018 г."},
+      {"id":40,"title":"Компания МорМетал","type":"ООО","inn":"1947163072","rating":33,"startDate":"18.11.2013"},
+      {"id":41,"title":"ГлавРыб","type":"МФО","inn":"1426268088","rating":46,"startDate":"2018-11-09"},
+      {"id":42,"title":"CибCибОрио","type":"ООО","inn":"1988313615","rating":95,"startDate":"2018-01-13"},
+      {"id":43,"title":"ТелеРыбХм","type":"ООО","inn":"2299034130","rating":3,"startDate":"10 февраля 2012"},
+      {"id":44,"title":"ГлавАвтоГазТрест","type":"МФО","inn":"2059691335","rating":18,"startDate":"2014-08-04"},
+      {"id":45,"title":"ТяжКазаньБашкир","type":"ПАО","inn":"1794419510","rating":85,"startDate":"2015-12-22"},
+      {"id":46,"title":"Асбоцемент","type":"МФО","inn":"1650212184","rating":80,"startDate":"09 декабря 2018"},
+      {"id":47,"title":"Мотор","type":"ПАО","inn":"1019917089","rating":19,"startDate":"24.04.2017"},
+      {"id":48,"title":"МорФинансФинансМаш","type":"ООО","inn":"1549496316","rating":68,"startDate":"18 июня 2013 г."},
+      {"id":49,"title":"РыбВектор","type":"ОАО","inn":"2275526397","rating":92,"startDate":"20.06.2011"},
+      {"id":50,"title":"Теле","type":"ПАО","inn":"2170198203","rating":11,"startDate":"01.05.2010"}
+    ];
+
+    // ==================== STATE ====================
+    const PAGE_SIZE = 15;
+    let currentPage = 1;
+    let filtered = [...MATERIALS];
+    let selectedIds = new Set();
+
+    // ==================== DOM ====================
+    const listEl = document.getElementById('materials-list');
+    const paginationEl = document.getElementById('pagination');
+    const statsEl = document.getElementById('stats');
+    const searchEl = document.getElementById('search');
+    const filterTypeEl = document.getElementById('filter-type');
+    const sortEl = document.getElementById('sort');
+    const bulkBar = document.getElementById('bulk-bar');
+    const selectedCountEl = document.getElementById('selected-count');
+
+    // ==================== INIT TYPES ====================
+    const types = [...new Set(MATERIALS.map(m => m.type))].sort();
+    types.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = t;
+      filterTypeEl.appendChild(opt);
+    });
+
+    // ==================== HELPERS ====================
+    function formatMoney(n) {
+      return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(n);
+    }
+
+    function getStockClass(m) {
+      if (m.stock < m.minCount) return 'low-stock';
+      if (m.minCount > 0 && m.stock >= m.minCount * 3) return 'high-stock';
+      return '';
+    }
+
+    function applyFilters() {
+      const q = searchEl.value.trim().toLowerCase();
+      const type = filterTypeEl.value;
+      const [field, dir] = sortEl.value.split('-');
+
+      filtered = MATERIALS.filter(m => {
+        const matchQ = !q || m.title.toLowerCase().includes(q) || (m.description || '').toLowerCase().includes(q);
+        const matchType = !type || m.type === type;
+        return matchQ && matchType;
+      });
+
+      filtered.sort((a, b) => {
+        let va = a[field], vb = b[field];
+        if (typeof va === 'string') {
+          va = va.toLowerCase(); vb = vb.toLowerCase();
+        }
+        if (va < vb) return dir === 'asc' ? -1 : 1;
+        if (va > vb) return dir === 'asc' ? 1 : -1;
+        return 0;
+      });
+
+      currentPage = 1;
+      selectedIds.clear();
+      render();
+    }
+
+    function render() {
+      const total = MATERIALS.length;
+      const shown = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(shown / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+      statsEl.innerHTML = `Показано <strong>${shown}</strong> из <strong>${total}</strong> записей` +
+        (shown < total ? ` (после фильтрации)` : '');
+
+      if (pageItems.length === 0) {
+        listEl.innerHTML = '<div class="empty">Материалы не найдены</div>';
+      } else {
+        listEl.innerHTML = pageItems.map(m => {
+          const imgSrc = m.image ? `materials/${m.image}` : 'picture.png';
+          const stockClass = getStockClass(m);
+          const checked = selectedIds.has(m.id) ? 'checked' : '';
+          return `
+            <div class="material-card ${stockClass}" data-id="${m.id}">
+              <img src="${imgSrc}" alt="" onerror="this.src='picture.png'">
+              <div class="material-info">
+                <h3>${m.title}</h3>
+                <div class="meta">
+                  <span class="type-badge">${m.type}</span>
+                  <span>Остаток: <strong>${m.stock}</strong> ${m.unit}</span>
+                  <span>Мин: ${m.minCount} ${m.unit}</span>
+                  <span>В упаковке: ${m.countInPack}</span>
+                </div>
+              </div>
+              <div class="material-actions">
+                <div class="price">${formatMoney(m.cost)}</div>
+                <label>
+                  <input type="checkbox" class="select-cb" data-id="${m.id}" ${checked}>
+                  Выбрать
+                </label>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // Pagination
+      let pagHtml = '';
+      pagHtml += `<button ${currentPage <= 1 ? 'disabled' : ''} data-page="${currentPage - 1}">←</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        if (totalPages > 10 && Math.abs(i - currentPage) > 3 && i !== 1 && i !== totalPages) {
+          if (i === 2 || i === totalPages - 1) pagHtml += `<span>…</span>`;
+          continue;
+        }
+        pagHtml += `<button class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+      }
+      pagHtml += `<button ${currentPage >= totalPages ? 'disabled' : ''} data-page="${currentPage + 1}">→</button>`;
+      paginationEl.innerHTML = pagHtml;
+
+      // Bulk bar
+      selectedCountEl.textContent = selectedIds.size;
+      bulkBar.classList.toggle('show', selectedIds.size > 0);
+
+      // Bind checkboxes
+      listEl.querySelectorAll('.select-cb').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = +e.target.dataset.id;
+          if (e.target.checked) selectedIds.add(id);
+          else selectedIds.delete(id);
+          selectedCountEl.textContent = selectedIds.size;
+          bulkBar.classList.toggle('show', selectedIds.size > 0);
+        });
+      });
+    }
+
+    // ==================== EVENTS ====================
+    searchEl.addEventListener('input', applyFilters);
+    filterTypeEl.addEventListener('change', applyFilters);
+    sortEl.addEventListener('change', applyFilters);
+
+    paginationEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-page]');
+      if (!btn || btn.disabled) return;
+      currentPage = +btn.dataset.page;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-clear-selection').addEventListener('click', () => {
+      selectedIds.clear();
+      render();
+    });
+
+    document.getElementById('btn-bulk-min').addEventListener('click', () => {
+      const selected = MATERIALS.filter(m => selectedIds.has(m.id));
+      const maxMin = Math.max(...selected.map(m => m.minCount));
+      document.getElementById('modal-min-value').value = maxMin;
+      document.getElementById('modal').classList.add('show');
+    });
+
+    document.getElementById('modal-cancel').addEventListener('click', () => {
+      document.getElementById('modal').classList.remove('show');
+    });
+
+    document.getElementById('modal-save').addEventListener('click', () => {
+      const val = parseFloat(document.getElementById('modal-min-value').value);
+      if (isNaN(val) || val < 0) {
+        alert('Введите корректное число ≥ 0');
+        return;
+      }
+      MATERIALS.forEach(m => {
+        if (selectedIds.has(m.id)) m.minCount = val;
+      });
+      selectedIds.clear();
+      document.getElementById('modal').classList.remove('show');
+      applyFilters();
+    });
+
+    // Navigation
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const page = btn.dataset.page;
+        document.getElementById('page-materials').style.display = page === 'materials' ? 'block' : 'none';
+        document.getElementById('page-suppliers').style.display = page === 'suppliers' ? 'block' : 'none';
+        if (page === 'suppliers') renderSuppliers();
+      });
+    });
+
+    // Suppliers
+    function renderSuppliers() {
+      const q = document.getElementById('supplier-search').value.trim().toLowerCase();
+      const list = SUPPLIERS.filter(s => !q || s.title.toLowerCase().includes(q) || s.inn.includes(q));
+      document.getElementById('supplier-stats').innerHTML = `Найдено <strong>${list.length}</strong> из <strong>${SUPPLIERS.length}</strong>`;
+      document.getElementById('suppliers-body').innerHTML = list.map((s, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${s.title}</td>
+          <td>${s.type}</td>
+          <td>${s.inn}</td>
+          <td>${s.rating}</td>
+          <td>${s.startDate}</td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('supplier-search').addEventListener('input', renderSuppliers);
+
+    // Start
+    applyFilters();
+  </script>
+</body>
+</html>
