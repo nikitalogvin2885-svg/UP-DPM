@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО «Цветы» — Заказы</title>
+  <link rel="icon" href="/static/img/logo.png" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <img src="/static/img/logo.png" alt="Цветы" class="logo" />
+        <div>
+          <span class="brand-name">ООО «Цветы»</span>
+          <span class="brand-sub">Заказы</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="user-fio">{{ user.fio }} <small>({{ user.role }})</small></span>
+        <a href="/products" class="btn btn-ghost btn-sm">← Товары</a>
+        <button id="btnLogout" class="btn btn-ghost btn-sm">Выход</button>
+      </div>
+    </div>
+  </header>
+  <main class="main">
+    <h2 class="page-title">Список заказов</h2>
+    <div id="ordersList" class="orders-list"></div>
+  </main>
+  <script src="/static/js/orders.js"></script>
+</body>
+</html>

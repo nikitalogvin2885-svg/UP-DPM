@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО «Цветы» — Корзина / Заказ</title>
+  <link rel="icon" href="/static/img/logo.png" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <img src="/static/img/logo.png" alt="Цветы" class="logo" />
+        <div>
+          <span class="brand-name">ООО «Цветы»</span>
+          <span class="brand-sub">Оформление заказа</span>
+        </div>
+      </div>
+      <div class="header-right">
+        {% if user %}
+          <span class="user-fio">{{ user.fio }}</span>
+        {% else %}
+          <span class="user-fio">Гость</span>
+        {% endif %}
+        <a href="/products" class="btn btn-ghost btn-sm">← К товарам</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <h2 class="page-title">Корзина</h2>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartEmpty" class="empty-state hidden">Корзина пуста</div>
+
+    <div id="orderForm" class="order-form hidden">
+      <h3>Оформление заказа</h3>
+      <label>ФИО клиента
+        <input type="text" id="clientFio" placeholder="Иванов Иван Иванович"
+               value="{{ user.fio if user else '' }}" />
+      </label>
+      <label>Пункт выдачи *
+        <select id="pickupSelect" required>
+          <option value="">— выберите пункт —</option>
+        </select>
+      </label>
+      <div class="order-total">
+        Итого: <strong id="orderTotal">0</strong> ₽
+      </div>
+      <button id="btnPlaceOrder" class="btn btn-accent">Оформить заказ</button>
+    </div>
+
+    <div id="orderSuccess" class="order-success hidden">
+      <h3>Заказ оформлен!</h3>
+      <p>Номер заказа: <strong id="successId"></strong></p>
+      <p>Код получения: <strong id="successCode"></strong></p>
+      <p>Дата доставки: <strong id="successDate"></strong></p>
+      <a href="/products" class="btn btn-accent">Вернуться к товарам</a>
+    </div>
+  </main>
+
+  <script src="/static/js/cart.js"></script>
+</body>
+</html>

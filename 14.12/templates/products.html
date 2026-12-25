@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО «Цветы» — Товары</title>
+  <link rel="icon" href="/static/img/logo.png" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <img src="/static/img/logo.png" alt="Цветы" class="logo" />
+        <div>
+          <span class="brand-name">ООО «Цветы»</span>
+          <span class="brand-sub">Каталог товаров</span>
+        </div>
+      </div>
+      <div class="header-right">
+        {% if user %}
+          <span class="user-fio">{{ user.fio }} <small>({{ user.role }})</small></span>
+          <a href="/orders" class="btn btn-ghost btn-sm">Заказы</a>
+          <button id="btnLogout" class="btn btn-ghost btn-sm">Выход</button>
+        {% else %}
+          <span class="user-fio">Гость</span>
+          <a href="/login" class="btn btn-ghost btn-sm">Войти</a>
+        {% endif %}
+        <a href="/cart" class="btn btn-accent btn-sm" id="cartLink">Корзина <span id="cartBadge" class="badge hidden">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск по всем полям..." />
+        </div>
+        <select id="manufacturerFilter" class="select">
+          <option value="all">Все производители</option>
+        </select>
+        <select id="sortSelect" class="select">
+          <option value="name">По названию</option>
+          <option value="cost_asc">Цена ↑</option>
+          <option value="cost_desc">Цена ↓</option>
+        </select>
+      </div>
+      <div class="toolbar-right">
+        <span id="countInfo" class="count-info">0 из 0</span>
+        {% if user and user.role == 'Администратор' %}
+          <button id="btnAddProduct" class="btn btn-accent">+ Добавить товар</button>
+        {% endif %}
+      </div>
+    </div>
+
+    <div id="productsList" class="products-list"></div>
+    <div id="emptyState" class="empty-state hidden">Товары не найдены</div>
+  </main>
+
+  <!-- Product form modal (admin) -->
+  <div id="modalProduct" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-wide">
+      <h2 id="modalProductTitle">Добавить товар</h2>
+      <form id="productForm">
+        <input type="hidden" id="formMode" value="add" />
+        <div class="form-grid">
+          <label>Артикул *
+            <input type="text" id="formArticle" required />
+          </label>
+          <label>Наименование *
+            <input type="text" id="formName" required />
+          </label>
+          <label>Категория *
+            <select id="formCategory" required>
+              <option>Горшки</option>
+              <option>Букеты</option>
+              <option>В горшке</option>
+            </select>
+          </label>
+          <label>Производитель *
+            <input type="text" id="formManufacturer" required />
+          </label>
+          <label>Поставщик
+            <input type="text" id="formSupplier" />
+          </label>
+          <label>Ед. измерения
+            <input type="text" id="formUnit" value="шт." />
+          </label>
+          <label>Стоимость *
+            <input type="number" id="formCost" min="0" step="0.01" required />
+          </label>
+          <label>Кол-во на складе *
+            <input type="number" id="formQuantity" min="0" step="1" required />
+          </label>
+          <label>Действующая скидка %
+            <input type="number" id="formDiscount" min="0" max="100" value="0" />
+          </label>
+          <label>Макс. скидка %
+            <input type="number" id="formMaxDiscount" min="0" max="100" value="0" />
+          </label>
+          <label>Изображение (имя файла)
+            <input type="text" id="formPhoto" placeholder="article.jpg" />
+          </label>
+          <label class="full">Описание
+            <textarea id="formDescription" rows="3"></textarea>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+          <button type="submit" class="btn btn-accent">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.CURRENT_USER = {{ user | tojson if user else 'null' }};
+  </script>
+  <script src="/static/js/products.js"></script>
+</body>
+</html>

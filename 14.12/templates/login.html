@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО «Цветы» — Вход</title>
+  <link rel="icon" href="/static/img/logo.png" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <img src="/static/img/logo.png" alt="Цветы" class="logo-lg" />
+      <h1>ООО «Цветы»</h1>
+      <p class="subtitle">Магазин цветов и фурнитуры · г. Лесной</p>
+    </div>
+
+    <div id="errorBox" class="error-box hidden"></div>
+    <div id="lockBox" class="lock-box hidden"></div>
+
+    <form id="loginForm">
+      <label>Логин
+        <input type="text" id="login" autocomplete="username" required />
+      </label>
+      <label>Пароль
+        <input type="password" id="password" autocomplete="current-password" required />
+      </label>
+
+      <div id="captchaBlock" class="captcha-block hidden">
+        <label>Введите символы с картинки</label>
+        <canvas id="captchaCanvas" width="200" height="60"></canvas>
+        <button type="button" id="btnRefreshCaptcha" class="btn-link">Обновить</button>
+        <input type="text" id="captchaInput" maxlength="4" placeholder="CAPTCHA" autocomplete="off" />
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-block" id="btnLogin">Войти</button>
+    </form>
+
+    <div class="login-footer">
+      <button type="button" class="btn btn-ghost btn-block" id="btnGuest">Продолжить как гость</button>
+    </div>
+
+    <div class="demo-hint">
+      <details>
+        <summary>Тестовые учётные записи</summary>
+        <ul>
+          <li><b>Админ:</b> zpv1r94d5ous@gmail.com / 2L6KZG</li>
+          <li><b>Менеджер:</b> ridvnptec8ym@yahoo.com / YOyhfR</li>
+          <li><b>Клиент:</b> arucwkyzls62@outlook.com / LdNyos</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <script src="/static/js/login.js"></script>
+</body>
+</html>
